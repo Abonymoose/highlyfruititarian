@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: highlyfruititarian
+    runtime: static
+    # The whole site is a single pre-built file — nothing to compile.
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
